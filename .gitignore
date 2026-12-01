@@ -1,6 +1,10 @@
 node_modules
 /dist
+/dist-desktop
+/release
 /.env
 .DS_Store
 md_files
 new_functional
+*.md
+!README.md

@@ -222,9 +222,21 @@ export default function App() {
     if (existing) existing.remove();
     document.head.appendChild(style);
     const handleAfterPrint = () => setPrintMode("none");
+    const desktop = window.desktop;
+    if (desktop) {
+      const timer = window.setTimeout(() => {
+        desktop.print(printMode)
+          .catch(() => setMessage("Не удалось отправить документ на печать."))
+          .finally(handleAfterPrint);
+      }, 50);
+      return () => window.clearTimeout(timer);
+    }
     window.addEventListener("afterprint", handleAfterPrint);
-    setTimeout(() => window.print(), 50);
-    return () => window.removeEventListener("afterprint", handleAfterPrint);
+    const timer = window.setTimeout(() => window.print(), 50);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("afterprint", handleAfterPrint);
+    };
   }, [printMode]);
 
   useEffect(() => {
