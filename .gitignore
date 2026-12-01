@@ -4,3 +4,5 @@ node_modules
 .DS_Store
 md_files
 new_functional
+*.md
+!README.md
