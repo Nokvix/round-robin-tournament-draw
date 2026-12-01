@@ -1,7 +1,7 @@
 {
   "name": "round-robin-draw-service",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "main": "desktop/main.cjs",
   "description": "Round-robin chess tournament draw and rating calculator",
@@ -26,11 +26,16 @@
       "dist-desktop/**/*"
     ],
     "win": {
+      "icon": "public/app-icon.png",
       "artifactName": "round-robin-draw-${version}-windows-${arch}-setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
-      "perMachine": false
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "installerLanguages": ["en_US", "ru_RU"],
+      "include": "desktop/installer.nsh"
     }
   },
   "devDependencies": {
