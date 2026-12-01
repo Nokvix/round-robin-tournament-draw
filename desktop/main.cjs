@@ -32,7 +32,7 @@ app.whenReady().then(() => {
     const url = new URL(request.url);
     const isAsset = /^\/assets\/[\w.-]+\.(js|css|woff2?)$/.test(url.pathname);
 
-    if (!isAppUrl(url) || (url.pathname !== "/" && !isAsset)) {
+    if (!isAppUrl(url) || (url.pathname !== "/" && url.pathname !== "/app-icon.png" && !isAsset)) {
       return new Response("Not found", { status: 404 });
     }
 
@@ -60,12 +60,21 @@ app.whenReady().then(() => {
   const window = new BrowserWindow({
     width: 1280,
     height: 900,
+    fullscreen: true,
+    icon: path.join(dist, "app-icon.png"),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false
+    }
+  });
+
+  window.webContents.on("before-input-event", (event, input) => {
+    if (input.type === "keyDown" && input.key === "F11" && !input.isAutoRepeat) {
+      event.preventDefault();
+      window.setFullScreen(!window.isFullScreen());
     }
   });
 
