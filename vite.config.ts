@@ -1,10 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
-  base: "/round-robin-tournament-draw/",
+  base: mode === "desktop" ? "/" : "/round-robin-tournament-draw/",
+  build: {
+    outDir: mode === "desktop" ? "dist-desktop" : "dist",
+  },
   test: {
     environment: "node",
   },
-});
+}));
