@@ -47,14 +47,21 @@
   !macroend
 
   !macro customInstall
+    ${If} $oldDesktopLink != $newDesktopLink
+    ${AndIf} ${FileExists} "$oldDesktopLink"
+      ${If} $DesktopShortcutState == ""
+        StrCpy $DesktopShortcutState ${BST_CHECKED}
+      ${EndIf}
+      WinShell::UninstShortcut "$oldDesktopLink"
+      Delete "$oldDesktopLink"
+    ${EndIf}
     ${If} $DesktopShortcutState == ${BST_CHECKED}
       CreateShortCut "$newDesktopLink" "$appExe" "" "$appExe" 0
       WinShell::SetLnkAUMI "$newDesktopLink" "${APP_ID}"
     ${ElseIf} $DesktopShortcutState == ${BST_UNCHECKED}
-      ${If} ${FileExists} "$oldDesktopLink"
-        WinShell::UninstShortcut "$oldDesktopLink"
-        Delete "$oldDesktopLink"
-      ${EndIf}
+    ${AndIf} ${FileExists} "$newDesktopLink"
+      WinShell::UninstShortcut "$newDesktopLink"
+      Delete "$newDesktopLink"
     ${EndIf}
   !macroend
 !endif

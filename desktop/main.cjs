@@ -58,9 +58,9 @@ app.whenReady().then(() => {
   });
 
   const window = new BrowserWindow({
+    title: "Жеребьёвка турниров",
     width: 1280,
     height: 900,
-    fullscreen: true,
     icon: path.join(dist, "app-icon.png"),
     autoHideMenuBar: true,
     webPreferences: {
@@ -71,12 +71,8 @@ app.whenReady().then(() => {
     }
   });
 
-  window.webContents.on("before-input-event", (event, input) => {
-    if (input.type === "keyDown" && input.key === "F11" && !input.isAutoRepeat) {
-      event.preventDefault();
-      window.setFullScreen(!window.isFullScreen());
-    }
-  });
+  window.on("page-title-updated", (event) => event.preventDefault());
+  window.maximize();
 
   return window.loadURL(appUrl);
 }).catch((error) => {
